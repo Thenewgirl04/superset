@@ -138,6 +138,7 @@ const VizTypeControl = ({
           onChange={setSelectedViz}
           onDoubleClick={onSubmit}
           denyList={denyList}
+          shouldFocus={showModal}
         />
       </UnpaddedModal>
     </>
