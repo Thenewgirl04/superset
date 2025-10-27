@@ -1470,6 +1470,13 @@ class SqlaTable(
         tbl = table(self.table_name)
         if self.schema:
             tbl.schema = self.schema
+        if (self.catalog and self.database.db_engine_spec.supports_catalog):
+            if self.schema:
+                full_name = f"{self.catalog}.{self.schema}.{self.table_name}"
+            else:
+                full_name = f"{self.catalog}.{self.table_name}"
+            return table(full_name)
+
         return tbl
 
     def get_from_clause(

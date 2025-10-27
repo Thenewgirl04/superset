@@ -54,6 +54,7 @@ interface VizTypeGalleryProps {
   selectedViz: string | null;
   className?: string;
   denyList: string[];
+  shouldFocus?: boolean;
 }
 
 type VizEntry = {
@@ -436,12 +437,19 @@ const doesVizMatchSelector = (viz: ChartMetadata, selector: string) =>
   (viz.tags || []).indexOf(selector) > -1;
 
 export default function VizTypeGallery(props: VizTypeGalleryProps) {
-  const { selectedViz, onChange, onDoubleClick, className, denyList } = props;
+  const { selectedViz, onChange, onDoubleClick, className, denyList, shouldFocus } = props;
   const { mountedPluginMetadata } = usePluginContext();
-  const searchInputRef = useRef<HTMLInputElement>();
+  const searchInputRef = useRef<any>(null);
   const [searchInputValue, setSearchInputValue] = useState('');
   const [isSearchFocused, setIsSearchFocused] = useState(true);
   const isActivelySearching = isSearchFocused && !!searchInputValue;
+
+  useEffect(() => {
+    const id = setTimeout(() => {
+      (searchInputRef.current as any)?.focus();
+    }, 100);
+    return () => clearTimeout(id);
+  }, [shouldFocus]);
 
   const selectedVizMetadata: ChartMetadata | null = selectedViz
     ? mountedPluginMetadata[selectedViz]
@@ -730,6 +738,7 @@ export default function VizTypeGallery(props: VizTypeGalleryProps) {
         <Input
           type="text"
           ref={searchInputRef as any /* cast required because emotion */}
+          autoFocus
           value={searchInputValue}
           placeholder={t('Search all charts')}
           onChange={changeSearch}
