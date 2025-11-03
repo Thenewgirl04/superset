@@ -124,6 +124,7 @@ const Styles = styled.div`
 const ExploreChartPanel = ({
   chart,
   slice,
+  sliceName,
   vizType,
   ownState,
   triggerRender,
@@ -172,6 +173,19 @@ const ExploreChartPanel = ({
     !vizTypeNeedsDataset &&
     chart.chartStatus !== 'failed' &&
     ensureIsArray(chart.queriesResponse).length > 0;
+
+  useEffect (() => {
+    const chartName = sliceName || slice?.slice_name;
+
+    if (chartName) {
+      document.title = `${chartName}`;
+    }
+
+    return () => {
+      document.title = 'Superset';
+    };
+  }, [sliceName, slice?.slice_name]);
+
 
   const updateQueryContext = useCallback(
     async function fetchChartData() {

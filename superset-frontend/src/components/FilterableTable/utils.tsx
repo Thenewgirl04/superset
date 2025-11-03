@@ -52,7 +52,15 @@ export const renderResultCell = ({
     );
   }
   if (allowHTML && typeof cellData === 'string') {
-    return safeHtmlSpan(cellNode);
+    const htmlResult = safeHtmlSpan(cellNode);
+    // For SQL Lab data integrity: always display strings as text (with brackets visible)
+    // If safeHtmlSpan detected HTML and returned a React element, render as text instead
+    if (htmlResult && typeof htmlResult === 'object' && 'props' in htmlResult) {
+      // Return the original string as text, not rendered HTML
+      return <span className="text-cell">{String(cellData)}</span>;
+    }
+    // If it's already a string (not HTML), return it as-is
+    return htmlResult;
   }
   return cellNode;
 };

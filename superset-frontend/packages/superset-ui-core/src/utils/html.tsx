@@ -54,11 +54,16 @@ export function hasHtmlTagPattern(str: string): boolean {
 export function isProbablyHTML(text: string) {
   const cleanedStr = text.trim().toLowerCase();
 
+
   if (
     cleanedStr.startsWith('<!doctype html>') &&
     hasHtmlTagPattern(cleanedStr)
   ) {
     return true;
+  }
+
+  if (!hasHtmlTagPattern(cleanedStr)) {
+    return false;
   }
 
   const parser = new DOMParser();
